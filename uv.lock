@@ -1822,7 +1822,7 @@ wheels = [
 ]
 
 [[package]]
-name = "redshift-jupyter-starter"
+name = "redshift-agent-workspace"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

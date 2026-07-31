@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 .jupyter/
 .jupyter_ystore.db
+.mypy_cache/
+.ruff_cache/

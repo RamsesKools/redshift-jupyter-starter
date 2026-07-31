@@ -1,5 +1,5 @@
 [project]
-name = "redshift-jupyter-starter"
+name = "redshift-agent-workspace"
 version = "0.1.0"
 description = "Minimal starter for querying and analysing a Redshift cluster from Jupyter, with an AI coding agent"
 readme = "README.md"
