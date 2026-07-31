@@ -1,0 +1,26 @@
+[project]
+name = "redshift-jupyter-starter"
+version = "0.1.0"
+description = "Minimal starter for querying and analysing a Redshift cluster from Jupyter, with an AI coding agent"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.43.36",
+    "botocore[crt]>=1.43.36",
+    "ipykernel>=6.29.5",
+    "jupyterlab>=4.4.1,<5",
+    "matplotlib>=3.9.0",
+    "pandas>=2.2.3",
+    "python-dotenv>=1.1.0",
+    "redshift-connector>=2.1.8",
+    "seaborn>=0.13.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Installed into the venv in editable mode by `uv sync`, so notebooks can just
+# `from redshift_analysis import run_sql` with no sys.path juggling.
+[tool.hatch.build.targets.wheel]
+packages = ["src/redshift_analysis"]
