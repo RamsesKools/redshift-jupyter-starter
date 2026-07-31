@@ -9,6 +9,8 @@ away when you are done.
 
 ## Setup
 
+New laptop, or no `uv` yet? See [SETUP.md](SETUP.md) for prerequisites and installing `uv`.
+
 ```bash
 uv sync                      # creates .venv and installs the redshift_analysis package
 cp .env.example .env         # then fill it in
