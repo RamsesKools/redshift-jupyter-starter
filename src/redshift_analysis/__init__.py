@@ -2,8 +2,8 @@
 
 Two routes, same shape of result (a pandas DataFrame):
 
-    from redshift_analysis import run_sql            # Data API, async, no VPN
-    from redshift_analysis import direct             # blocking socket, needs VPN
+    from redshift_analysis import run_sql            # Data API, async, no direct network access needed
+    from redshift_analysis import direct             # blocking socket, needs direct network access to the cluster
 
 `run_sql` is re-exported from `data_api` because it is what almost every cell wants.
 """

@@ -1,6 +1,6 @@
 """Redshift Data API helpers: submit SQL, poll it, fetch the result as a DataFrame.
 
-This is the default route. It needs no VPN, and because it is asynchronous a query
+This is the default route. It needs no direct network access to the cluster, and because it is asynchronous a query
 that outlives its notebook cell is still reachable by statement id.
 """
 

@@ -11,7 +11,7 @@ What you need installed before `uv sync` in the [README](README.md) works, and w
   The Data API route (`redshift_analysis.data_api`) authenticates through this.
 - **An editor with Jupyter notebook support.**
   VS Code with the Python and Jupyter extensions is the reference setup this project's skill file assumes.
-- **VPN client**, only if you plan to use the direct connector route (`redshift_analysis.direct`).
+- **Network access to the cluster** (VPN, private network, or other direct connectivity), only if you plan to use the direct connector route (`redshift_analysis.direct`).
   The Data API route does not need it.
 
 ## Installing uv
@@ -66,7 +66,7 @@ Scope all of the above to the specific cluster/workgroup and secret ARNs rather 
 `redshift_analysis.direct` authenticates with a plain database username and password (`DB_USER` / `DB_PASSWORD`), not IAM - so there's no AWS-side permission for this route.
 What it does need:
 
-- **Network reachability**: the VPN client connected, and a security group on the cluster that allows inbound traffic on port 5439 from the VPN's CIDR range.
+- **Network reachability**: a working network path to the cluster (VPN, private network, peering, or similar), and a security group on the cluster that allows inbound traffic on port 5439 from that network's CIDR range.
 - **A native Redshift database grant**: the `DB_USER` account needs `USAGE` on the schema(s) you query and `SELECT` on the tables/views in them, granted inside the database itself (`GRANT SELECT ON ...`), not via IAM policy.
 
 ## One-time AWS setup (account/cluster admin)

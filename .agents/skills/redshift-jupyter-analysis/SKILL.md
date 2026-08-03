@@ -45,11 +45,11 @@ In this order, before any analysis query:
 | | Data API | direct connection |
 | --- | --- | --- |
 | module | `redshift_analysis.data_api` | `redshift_analysis.direct` |
-| VPN | **not needed** | **the company VPN required** |
+| network access | **not needed** | **direct network access to the cluster required** |
 | blocking | async: submit, poll, fetch | blocking socket |
 | use for | anything slow, and by default | quick interactive lookups |
 
-**Prefer the Data API.** No VPN, and it survives a long query without holding a notebook socket open.
+**Prefer the Data API.** No network access required, and it survives a long query without holding a notebook socket open.
 
 ```python
 from redshift_analysis import run_sql

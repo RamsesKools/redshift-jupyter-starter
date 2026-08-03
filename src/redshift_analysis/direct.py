@@ -1,6 +1,6 @@
 """Direct socket connection to Redshift, for quick interactive lookups.
 
-Blocking, and only reachable over the the company VPN. Prefer `data_api` for anything that
+Blocking, and only reachable with direct network access to the cluster. Prefer `data_api` for anything that
 might be slow. This route exists because a two-second lookup should not cost a
 submit/poll/fetch round trip.
 """

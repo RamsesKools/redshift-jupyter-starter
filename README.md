@@ -23,7 +23,7 @@ The first cell proves the connection works; if it does not, nothing else is wort
 ```
 src/redshift_analysis/    the helpers, installed into .venv by uv sync
   data_api.py             async Data API: submit -> poll -> fetch. The default route.
-  direct.py               blocking socket via redshift_connector. Needs the VPN.
+  direct.py               blocking socket via redshift_connector. Needs direct network access to the cluster.
   project.py              find the project root, load .env
 sql/                      queries too long or too reusable to live in a cell
 notebooks/
@@ -38,12 +38,12 @@ notebooks/
 | | Data API | direct connection |
 | --- | --- | --- |
 | module | `redshift_analysis.data_api` | `redshift_analysis.direct` |
-| VPN | not needed | **required** |
+| network access | not needed | **required** |
 | blocking | async: submit, poll, fetch | blocking socket |
 | use for | anything slow, and by default | quick interactive lookups |
 
 Both return a `pandas.DataFrame`.
-Default to the Data API: no VPN, and a long query does not hold a notebook socket open for twenty minutes.
+Default to the Data API: no direct network access to the cluster needed, and a long query does not hold a notebook socket open for twenty minutes.
 
 ```python
 from redshift_analysis import run_sql
